@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Cutie Pie ❤️</title>
+
+<style>
+@media (min-width:768px){
+  body{background:#000;color:#fff;display:flex;align-items:center;justify-content:center}
+  body::before{content:"📱 Please open on mobile ❤️";font-size:1.5em}
+  .mobile{display:none}
+}
+
+:root{
+  --bg1:#ff5f9e; --bg2:#ff85c2; --box:rgba(255,255,255,.18);
+}
+body{
+  margin:0;height:100vh;overflow:hidden;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Segoe UI',sans-serif;color:#fff;
+}
+body.night{
+  --bg1:#0b0f2e; --bg2:#1b1f4a; --box:rgba(0,0,0,.35);
+}
+
+.box{
+  width:92%;max-width:420px;padding:26px;text-align:center;
+  background:var(--box);border-radius:22px;backdrop-filter:blur(12px);
+  animation:fade 1s ease;
+}
+.hidden{display:none}
+@keyframes fade{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+button{
+  padding:12px 24px;border:none;border-radius:25px;margin:8px;font-size:1em
+}
+.yes{background:#ff2f68;color:#fff}
+.no{background:#fff;color:#ff2f68;position:absolute}
+
+.toggle{
+  position:fixed;top:14px;right:14px;
+  background:rgba(255,255,255,.25);border-radius:50%;
+  padding:10px 12px
+}
+
+.slideshow img{
+  width:100%;border-radius:16px;margin-top:14px;
+  transition:opacity 1s ease
+}
+#typing,#finalText{margin-top:14px;line-height:1.55;white-space:pre-line}
+
+/* hearts */
+.heart{position:absolute;bottom:-20px;font-size:22px;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+
+<body class="mobile">
+
+<div class="toggle" onclick="document.body.classList.toggle('night')">🌙</div>
+
+<audio autoplay loop><source src="love.mp3"></audio>
+
+<!-- LOCK -->
+<div class="box" id="lock">
+  <h2>🔒 Just Us</h2><br>
+  <p>Enter the date when we met first time ❤️</p><br>
+  <input id="pass" type="password" placeholder="DDMMYYYY"
+   style="padding:10px;border-radius:12px;border:none;text-align:center"><br><br>
+  <button class="yes" onclick="unlock()">Unlock 💖</button>
+</div>
+
+<!-- Q1 -->
+<div class="box hidden" id="q1">
+  <h2>Will you be my Valentine? 💘</h2><br>
+  <button class="yes" onclick="valYes()">Yes 😘</button>
+  <button class="no" id="no1">No 🙈</button>
+</div>
+
+<!-- LOVE TEXT -->
+<div class="box hidden" id="loveText">
+  <h2>I love you meri bbu 💖</h2>
+</div>
+
+<!-- SLIDES -->
+<div class="box hidden" id="slides">
+  <div class="slideshow">
+    <img id="slide" src="photo1.jpg">
+  </div>
+</div>
+
+<!-- LETTER -->
+<div class="box hidden" id="letter">
+  <h3>For You ❤️</h3>
+  <div id="typing"></div>
+</div>
+
+<!-- PROMISES -->
+<div class="box hidden" id="promises">
+  <h3 id="pText"></h3><br>
+  <button class="yes" onclick="nextPromise()">Yes 🥰</button>
+  <button class="no" id="noP">No 😅</button>
+</div>
+
+<!-- FINAL VALENTINE -->
+<div class="box hidden" id="finalQ">
+  <h2>Will you be my Valentine? 💖</h2><br>
+  <button class="yes" onclick="finalYes()">Yes 🤍</button>
+  <button class="no" id="noFinal">No 🙈</button>
+</div>
+
+<div class="box hidden" id="finalLove">
+  <div id="finalText"></div>
+</div>
+
+<script>
+/* unlock */
+function unlock(){
+  if(pass.value==="09082025"){lock.classList.add("hidden");q1.classList.remove("hidden")}
+  else alert("Wrong password 😅")
+}
+
+/* no runs on click */
+function run(btn){
+  btn.style.left=Math.random()*70+"vw";
+  btn.style.top=Math.random()*70+"vh";
+}
+no1.onclick=()=>run(no1);
+
+/* yes flow */
+function valYes(){
+  q1.classList.add("hidden");
+  loveText.classList.remove("hidden");
+  setTimeout(()=>{
+    loveText.classList.add("hidden");
+    slides.classList.remove("hidden");
+  },2000);
+}
+
+/* slideshow */
+const photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let i=0;
+setInterval(()=>{
+  if(slides.classList.contains("hidden"))return;
+  slide.style.opacity=0;
+  setTimeout(()=>{
+    i=(i+1)%photos.length;
+    slide.src=photos[i];
+    slide.style.opacity=1;
+    if(i===photos.length-1){
+      setTimeout(()=>{
+        slides.classList.add("hidden");
+        letter.classList.remove("hidden");
+        typeLetter();
+      },1200);
+    }
+  },700);
+},2500);
+
+/* typing letter */
+const text=`Happy Valentine's my Cutie pie, Arushi ❤️
+
+You are my love of my life
+and you're the only one
+who makes me smile
+and feel every emotion
+in this dark world ✨
+
+Meri bbu,
+I love you
+aur hamesha
+bht pyar krta rahuga 😚🤭`;
+let t=0;
+function typeLetter(){
+  const it=setInterval(()=>{
+    typing.innerHTML+=text.charAt(t++);
+    if(t>=text.length){
+      clearInterval(it);
+      setTimeout(()=>{
+        letter.classList.add("hidden");
+        promises.classList.remove("hidden");
+        showPromise();
+      },800);
+    }
+  },55);
+}
+
+/* promises */
+const ps=[
+  "Do you love hubby? 🥺",
+  "Mere sath akhri tak rahoge na 💍",
+  "Hamesha mere ho na 🤍"
+];
+let pi=0;
+function showPromise(){
+  pText.innerText=ps[pi];
+  noP.onclick=()=>run(noP);
+}
+function nextPromise(){
+  pi++;
+  if(pi<ps.length) showPromise();
+  else{
+    promises.classList.add("hidden");
+    finalQ.classList.remove("hidden");
+    noFinal.onclick=()=>run(noFinal);
+  }
+}
+
+/* FINAL YES */
+function finalYes(){
+  finalQ.classList.add("hidden");
+  finalLove.classList.remove("hidden");
+  animateFinal();
+}
+
+const finalMsg=`I love you meri bacchi 🤭✨
+Ummmahhhh ummmaahhh 🥵✨
+Aane do muzhe udhar 🥺`;
+
+let f=0;
+function animateFinal(){
+  const it=setInterval(()=>{
+    finalText.innerHTML+=finalMsg.charAt(f++);
+    if(f>=finalMsg.length) clearInterval(it);
+  },60);
+}
+
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},320);
+</script>
+
+</body>
+</html>
